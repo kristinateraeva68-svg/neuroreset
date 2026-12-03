@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroReset</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="box">
+  <div class="badge">Проект: Биология, Психология и EQ</div>
+  <h1>NeuroReset</h1>
+  <div class="sub">Карманный помощник, когда кажется, что голова сейчас взорвется</div>
+  <div class="nav">
+    <button id="b1" class="act" onclick="show(1)">Пульс</button>
+    <button id="b2" onclick="show(2)">Фокус</button>
+    <button id="b3" onclick="show(3)">Разбор</button>
+    <button id="b4" onclick="show(4)">Чекап</button>
+    <button id="b5" onclick="show(5)">Ты не один</button>
+  </div>
+  <div id="p1" class="panel act">
+    <h2>Физиологический вздох</h2>
+    <div class="fact"><strong>Зачем это делать:</strong> Двойной вдох и долгий выдох работают как физический тормоз — пульс падает уже через 40 секунд.</div>
+    <div class="circle-area"><div id="c" class="circle">Старт</div></div>
+    <div id="st" class="st">Нажми кнопку ниже</div>
+    <button class="main-btn" onclick="startBreath()">Запустить дыхание (4 цикла)</button>
+  </div>
+  <div id="p2" class="panel">
+    <h2>Перезагрузка фокуса</h2>
+    <div class="fact"><strong>Эффект чистого листа:</strong> Просто потыкай числа от 1 до 25 — мозг переключится на простую задачу, и память отвиснет сама.</div>
+    <div class="bar"><span>Ищи число: <span id="target" style="color:#ea580c">1</span></span><span>Время: <span id="tm" style="color:#d97706">0</span> сек</span></div>
+    <div id="grid" class="grid"></div>
+    <div id="s-res" class="res" style="margin-bottom:12px;"></div>
+    <button class="sec-btn" onclick="makeGrid()">Перемешать числа</button>
+  </div>
+  <div id="p3" class="panel">
+    <h2>Что с тобой прямо сейчас?</h2>
+    <div class="fact"><strong>Наше исследование (r = -0,47):</strong> Понимание своих реакций снижает стресс вдвое. Выбери состояние:</div>
+    <button class="eq-btn" onclick="consult(1)">1. <strong>Ступор:</strong> Смотрю в текст и ничего не понимаю</button>
+    <button class="eq-btn" onclick="consult(2)">2. <strong>Злость и обида:</strong> Ком в горле, несправедливая оценка</button>
+    <button class="eq-btn" onclick="consult(3)">3. <strong>Пустота:</strong> Лежу без сил, грызет стыд за лень</button>
+    <button class="eq-btn" onclick="consult(4)">4. <strong>Страх будущего:</strong> Перед сном кручу провал на экзамене</button>
+    <button class="eq-btn" onclick="consult(5)">5. <strong>Хаос:</strong> Дел слишком много, голова зависает</button>
+    <button class="eq-btn" onclick="consult(6)">6. <strong>Саботаж:</strong> Зачем учить ненужный предмет?</button>
+    <button class="eq-btn" onclick="consult(7)">7. <strong>Потерянность:</strong> Не знаю, кто я и куда идти дальше</button>
+    <button class="eq-btn" onclick="consult(8)">8. <strong>Непонимание дома:</strong> Родители обесценивают усталость</button>
+    <div id="ans1" class="res"><div class="bio-alibi"><strong>Почему дело не в голове:</strong> От волнения сосуды сузились, отдел логики притормозил. Знания на месте, просто закрыта дверь.</div><span class="res-title">Что сделать:</span><ul class="step-list"><li>Посмотри 15 секунд вдаль за окно — уйдет спазм глаз и головы.</li><li>Перепиши условие от руки на черновик — моторика вернет кровь в кору мозга.</li></ul></div>
+    <div id="ans2" class="res"><div class="bio-alibi"><strong>Почему тебя трясет:</strong> Мозг принял несправедливость за атаку и выбросил гормоны защиты.</div><span class="res-title">Что сделать:</span><ul class="step-list"><li>Умойся ледяной водой — сработает рефлекс, пульс упадет сам.</li><li>Сожми кулаки и плечи на 5 секунд, затем резко брось вниз.</li></ul></div>
+    <div id="ans3" class="res"><div class="bio-alibi"><strong>Почему это не лень:</strong> Закончился дофамин после перегруза, организм дернул стоп-кран защиты.</div><span class="res-title">Что сделать:</span><ul class="step-list"><li>Перестань ругать себя — стыд сжигает последние силы. Разреши себе восстановиться сегодня.</li><li>Приглуши свет и отложи телефон хотя бы на полчаса.</li></ul></div>
+    <div id="ans4" class="res"><div class="bio-alibi"><strong>Откуда ночная паника:</strong> Древний мозг не отличает яркую картинку провала от реальной опасности.</div><span class="res-title">Что сделать:</span><ul class="step-list"><li>Спроси честно: что конкретно я буду делать через неделю, если случится худшее? План Б гасит страх.</li><li>Выпиши пугающие мысли на листок перед сном.</li></ul></div>
+    <div id="ans5" class="res"><div class="bio-alibi"><strong>Почему возникает ступор:</strong> Оперативная память держит не больше 4 задач одновременно.</div><span class="res-title">Что сделать:</span><ul class="step-list"><li>Включи режим разведки: поставь таймер на 10 минут просто разобрать первый пример.</li><li>Убери со стола все лишние тетради, кроме одной.</li></ul></div>
+    <div id="ans6" class="res"><div class="bio-alibi"><strong>Почему мысль о бесполезности обманчива:</strong> Новые нейронные связи растут именно на непривычных темах. Знания из далекой области часто дают решающее преимущество в будущем и точно не несут вреда.</div><span class="res-title">Как перестать тратить нервы:</span><ul class="step-list"><li>Смотри на сложный предмет как на тренировку выносливости мозга, а не ради оценки.</li><li>Не воюй с учителем — просто забирай из предмета умение думать.</li></ul></div>
+    <div id="ans7" class="res"><div class="bio-alibi"><strong>Почему незнание пути — это плюс:</strong> Выбор в 16 лет — не приговор, поменять всё можно в 20, 30 и 40 лет. Пока другие загнали себя в узкие рамки, у тебя открыто бесконечное множество дорог.</div><span class="res-title">Как искать свое:</span><ul class="step-list"><li>Не ищи дело на всю жизнь — ищи то, что вызывает интерес прямо сейчас.</li><li>Понять, что тебе НЕ подходит — такой же важный результат, как найти свое.</li></ul></div>
+    <div id="ans8" class="res"><div class="bio-alibi"><strong>Почему взрослые так реагируют:</strong> У каждого свой масштаб проблем, сравнивать их глупо. Взрослые не видят твоей внутренней нагрузки со стороны, но это не делает её легкой.</div><span class="res-title">Как выстроить границы:</span><ul class="step-list"><li>Не оправдывайся за каждый шаг — спокойно и честно скажи, что ты сейчас истощен и нужно время восстановиться.</li><li>Спокойно обозначивай сроки для домашних дел: сделаю через два часа, когда закончу главное.</li></ul></div>
+  </div>
+  <div id="p4" class="panel">
+    <h2>Честная проверка батарейки</h2>
+    <label>1. Сон этой ночью:</label><select id="q1"><option value="0">7-8 часов</option><option value="1">5-6 часов</option><option value="2">Меньше 5 часов</option></select>
+    <label>2. Состояние тела:</label><select id="q2"><option value="0">Пульс ровный</option><option value="1">Зажимы в шее и плечах</option><option value="2">Сердцебиение, дрожь, тяжелая голова</option></select>
+    <label>3. Отношение к учебе:</label><select id="q3"><option value="0">Понимаю, с чего начать</option><option value="1">Чувствую вину и желание всё бросить</option></select>
+    <button class="main-btn" onclick="checkStress()">Узнать свой статус</button>
+    <div id="st-green" class="res" style="border-left-color:#10b981;"><span class="res-title" style="color:#059669;">Зеленый уровень:</span>Ресурс в норме. Бери самую сложную задачу прямо сейчас.</div>
+    <div id="st-yellow" class="res" style="border-left-color:#f59e0b;"><span class="res-title" style="color:#d97706;">Желтый уровень:</span>Много напряжения. Подыши во вкладке Пульс и включи разведку на 10 минут.</div>
+    <div id="st-red" class="res" style="border-left-color:#ef4444;"><span class="res-title" style="color:#dc2626;">Красный уровень:</span>Память заблокирована усталостью. Умойся холодной водой, закрой сложные учебники и ляг спать до 23:00.</div>
+  </div>
+  <div id="p5" class="panel">
+    <h2>Ты не один в этой лодке</h2>
+    <div class="fact">Больше 70 процентов ребят сталкиваются с бессонницей и страхом не успеть. Через это проходят почти все.</div>
+    <div id="quote-box" class="quote-card">Нажми на кнопку ниже, чтобы вытянуть карточку (всего 10 штук).</div>
+    <button class="main-btn" style="margin-bottom:20px;" onclick="nextQuote()">Вытянуть следующую карточку</button>
+    <div style="font-size:13px; font-weight:bold; color:#7c2d12; margin-bottom:8px; text-align:center;">Мини-разгрузка для пальцев со звуком:</div>
+    <div id="pop-grid" class="pop-grid"></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
